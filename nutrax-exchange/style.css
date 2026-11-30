@@ -1,0 +1,232 @@
+@font-face {
+  font-family: "fontx";
+  src: url(assets/fonts/IRANYekanX-Bold.woff2);
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "fontx";
+  font-weight: bold;
+  user-select: none;
+}
+:root {
+  --bg: #fff;
+  --text: #333;
+  --card-bg: #fff;
+  --card-border: #e5e7eb;
+  --nav-bg: #fff;
+  --btn-hover: #f1f5f9;
+  --primary: #007aff;
+  --pos: #48bb78;
+  --neg: #f56565;
+}
+.dark {
+  --bg: #1a202c;
+  --text: #e2e8f0;
+  --card-bg: #2d3748;
+  --card-border: #4a5568;
+  --nav-bg: #2d3748;
+  --btn-hover: #4a5568;
+  --primary: #4f6af8;
+  --pos: #9ae6b4;
+  --neg: #feb2b2;
+}
+body {
+  direction: rtl;
+  background: var(--bg);
+  color: var(--text);
+  transition: 0.3s;
+  padding-top: 3.5rem;
+  min-height: 100vh;
+}
+header {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  background: var(--nav-bg);
+  border-bottom: 1px solid var(--card-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  z-index: 1000;
+}
+.logo {
+  font-weight: bold;
+  font-size: 1.25rem;
+  color: var(--text);
+  margin-left: 1rem;
+}
+.desktop-menu a {
+  color: var(--text);
+  margin-left: 1rem;
+  text-decoration: none;
+  transition: 0.2s;
+}
+.desktop-menu a:hover {
+  color: var(--primary);
+}
+.desktop-menu button {
+  background: none;
+  border: none;
+  color: var(--text);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+.mob-controls button {
+  background: none;
+  border: none;
+  color: var(--text);
+  font-size: 1.25rem;
+  cursor: pointer;
+  margin-left: 1rem;
+}
+#mobile-menu {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--nav-bg);
+  display: none;
+  flex-direction: column;
+  padding: 3.5rem 1rem 1rem;
+  gap: 1.5rem;
+  z-index: 1100;
+}
+#mobile-menu.menu-open {
+  display: flex;
+  animation: slideIn 0.3s ease-out;
+}
+#mobile-menu a,
+#mobile-menu button {
+  color: var(--text);
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+}
+#menu-close {
+  align-self: flex-end;
+  background: none;
+  border: none;
+  color: var(--text);
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+main {
+  padding: 0 1rem;
+}
+.tab-page {
+  display: none;
+  padding-bottom: 4rem;
+}
+.tab-page.active {
+  display: block;
+}
+.home-slider,
+.currency-list {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+  margin-bottom: 1rem;
+  margin-top: 20px;
+}
+.currency-item {
+  min-width: 120px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 0.5rem;
+  padding: 0.75rem;
+  text-align: center;
+  transition: 0.2s;
+}
+.currency-item:hover {
+  transform: translateX(-4px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+.currency-item img {
+  width: 32px;
+  height: 32px;
+  margin-bottom: 0.5rem;
+}
+.currency-name {
+  font-size: 0.85rem;
+  color: var(--text);
+  margin-bottom: 0.25rem;
+}
+.currency-price {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--primary);
+}
+.price-change {
+  font-size: 0.8rem;
+}
+.price-change.positive {
+  color: var(--pos);
+}
+.price-change.negative {
+  color: var(--neg);
+}
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+.mobile-tabbar {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  background: var(--nav-bg);
+  border-top: 1px solid var(--card-border);
+  padding: 1rem 0;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1000;
+}
+.mobile-tabbar button {
+  background: none;
+  border: none;
+  color: var(--text);
+  font-size: 1.2rem;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.5rem;
+  gap: 0.25rem;
+  transition: color 0.3s, transform 0.3s;
+}
+.mobile-tabbar button:hover {
+  color: var(--primary);
+  transform: scale(1.1);
+}
+.mobile-tabbar button i {
+  font-size: 1.5rem;
+}
+.mobile-tabbar button span {
+  font-size: 0.8rem;
+}
+.tab-page {
+  display: none;
+}
+.tab-page.active {
+  display: block;
+}
+
+.mobile-tabbar button.tab-active {
+  color: #3b82f6;
+}
+#trade {
+  background: transparent !important;
+}
